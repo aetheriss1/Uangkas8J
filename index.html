@@ -2,207 +2,110 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Kas Mingguan Kelas - Admin Only</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Setup Discord - DiscordSetupPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* ... (CSS sama seperti sebelumnya, tetap dark mode & animasi) ... */
-        :root { --primary: #00c6a7; --secondary: #0072ff; --bg1: #141e30; --bg2: #243b55; --tablebg: rgba(36, 59, 85, 0.96); --border: #185a9d; --text-main: #e8f6ff; --text-secondary: #aeefff; --shadow: 0 2px 22px #0008;}
-        html, body { height: 100%; margin: 0; padding: 0; }
-        body { background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%); min-height: 100vh; font-family: 'Segoe UI', Arial, sans-serif; color: var(--text-main);}
-        .container { max-width: 1200px; margin: 38px auto 0 auto; padding: 22px 2vw 30px 2vw; background: linear-gradient(120deg, #1e3c72cc 0%, #2a5298cc 100%); border-radius: 22px; box-shadow: var(--shadow); animation: fadeIn 1.2s cubic-bezier(.6,1.5,.7,1);}
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(60px);} to { opacity: 1; transform: translateY(0);}}
-        h1 { text-align: center; color: var(--text-secondary); margin-bottom: 14px; letter-spacing: 1px; font-size:2em; }
-        .rekap-bulan { margin: 32px auto 30px auto; background: linear-gradient(90deg, #21d4fd 0%, #b721ff 100%); color: #fff; padding: 23px 20px 20px 20px; border-radius: 16px; box-shadow: var(--shadow); max-width: 450px; font-size: 1.13em; animation: fadeIn 0.7s cubic-bezier(.7,1.5,.7,1); border: 2px solid #4f60ff55;}
-        .rekap-bulan b { color: #fff; }
-        .rekap-bulan ul { padding-left: 18px; margin:0;}
-        .bulan-title { margin-top: 38px; margin-bottom: 12px; font-size: 1.19em; color: #21d4fd; letter-spacing: 0.5px; font-weight: 700; animation: fadeIn 1s cubic-bezier(.7,1.5,.7,1);}
-        .total-minggu { font-size: .99em; color: #d1eaff; margin-bottom: 10px;}
-        .table-wrap { overflow-x: auto; margin-bottom: 40px; animation: fadeIn 1.25s cubic-bezier(.7,1.5,.7,1);}
-        table { border-collapse: collapse; width: 100%; background: linear-gradient(105deg, #1e3c72f9 0%, #2a5298f9 100%); margin-bottom: 20px; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); animation: fadeInTable 1.2s cubic-bezier(.6,1.5,.7,1);}
-        @keyframes fadeInTable { from {opacity: 0; transform: scale(.97);} to {opacity: 1; transform: scale(1);}}
-        th, td { border: 1.5px solid var(--border); padding: 9px 6px; text-align: center; transition: background 0.27s, color 0.18s; color: var(--text-main); font-size:0.97em;}
-        th { background: linear-gradient(90deg, #0072ff 0%, #00c6a7 100%); color: #fff; font-weight: 600; font-size: 1em; border-bottom: 3px solid var(--primary); letter-spacing:.5px;}
-        .nama-siswa { min-width: 110px; font-weight: 500; color: var(--text-secondary);}
-        .checkmark-label { display: inline-block; position: relative; cursor:pointer;}
-        .checkmark-label input[type="checkbox"] { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0;}
-        .custom-check { display: inline-block; width: 22px; height: 22px; background: #1e3c72; border-radius: 7px; border: 2px solid #21d4fd; position: relative; transition: background .26s, border-color .26s, box-shadow .23s; box-shadow: 0 0 10px #0072ff33;}
-        .checkmark-label input[type="checkbox"]:checked + .custom-check { background: #21d4fd; border-color: #b721ff; box-shadow: 0 0 10px #21d4fd88; animation: popCheck .35s cubic-bezier(.7,2.2,.7,1);}
-        @keyframes popCheck { 0% { transform: scale(0.8);} 60% { transform: scale(1.18);} 100% { transform: scale(1);}}
-        .custom-check:after { content: ""; position: absolute; left: 6px; top: 3px; width: 7px; height: 13px; border: solid #fff; border-width: 0 4px 4px 0; opacity: 0; transform: scale(0.6) rotate(45deg); transition: opacity .23s, transform .23s;}
-        .checkmark-label input[type="checkbox"]:checked + .custom-check:after { opacity: 1; transform: scale(1) rotate(45deg);}
-        td:hover { background: linear-gradient(90deg, #233e6b 0%, #2a5298 80%);}
-        tr { transition: background 0.19s;}
-        tr:hover { background: #185a9d99; animation: rowPulse .4s;}
-        @keyframes rowPulse { 0% { background:#185a9d44; } 50% { background:#185a9d99; } 100% { background:#185a9d44; }}
-        .minggu-actions { margin: 10px 0 7px 0; text-align: right;}
-        .minggu-actions button { background: linear-gradient(90deg, #00c6a7 0%, #b721ff 100%); color: #fff; border: none; border-radius: 7px; padding: 7px 20px; margin-left: 8px; font-weight: bold; font-size: 0.99em; cursor: pointer; box-shadow: 0 2px 7px #0002; transition: background 0.2s, transform 0.15s;}
-        .minggu-actions button:hover { background: linear-gradient(90deg, #b721ff 0%, #00c6a7 100%); transform: scale(1.07);}
-        .admin-pin-box { text-align:center; margin-bottom:22px;}
-        .admin-pin-box input[type="password"] { padding:7px 18px; font-size:1.1em; border-radius:6px; border:1.5px solid #21d4fd; background:#222; color:#aeefff; margin-right:12px;}
-        .admin-pin-box button { background: linear-gradient(90deg, #21d4fd 0%, #b721ff 100%); color: #fff; border: none; border-radius: 7px; padding: 7px 18px; font-weight: bold; font-size: 1.01em; cursor: pointer; box-shadow: 0 2px 7px #0002; transition: background 0.2s, transform 0.15s; }
-        .admin-pin-box button:hover { background: linear-gradient(90deg, #b721ff 0%, #21d4fd 100%); transform:scale(1.07); }
-        .admin-pin-status { color:#ffd700; margin-top:10px; }
-        @media (max-width:900px) {
-            th.nama-siswa, td.nama-siswa { min-width:70px; font-size:12px;}
-            .container { padding: 7px;}
-            .rekap-bulan { padding:10px;}
-        }
-        ::-webkit-scrollbar { height: 7px; width: 8px;}
-        ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #21d4fd 0%, #b721ff 100%); border-radius: 7px; }
-        ::-webkit-scrollbar-track { background: #1e3c72;}
-        .table-wrap { transition: box-shadow .25s;}
-        .table-wrap:hover { box-shadow: 0 6px 30px #0005; }
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 100px 0; text-align: center; }
+        .portfolio img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+        footer { background-color: #343a40; color: white; text-align: center; padding: 20px; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Daftar Uang Kas Mingguan</h1>
-        <div class="admin-pin-box">
-            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Admin" autocomplete="off"/>
-            <button onclick="cekPin()">Masuk Admin</button>
-            <div class="admin-pin-status" id="admin-pin-status"></div>
+
+    <!-- Header / Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Jasa Setup Discord Profesional</h1>
+            <p>Kami membantu Anda setup server Discord yang aman, terorganisir, dan sesuai kebutuhan. Dari bot hingga role management!</p>
+            <a href="#contact" class="btn btn-light btn-lg">Hubungi Kami</a>
         </div>
-        <div id="rekap-bulan"></div>
-        <div id="table-container"></div>
-    </div>
-    <script>
-    const siswa = [
-        "yusuf","anin","arikah","asyifa","aura","azizah","daffa","diyon","rani","gendhis","gilang","intji","keyla","zaki","fariz","fajar","fathir","irzam","raihan","sharid","sultan","naura","rafifah","rafila","rafka","rafqi","raysa","safira","salsa","sandy","siti","medina","zidan"
-    ];
-    const ADMIN_PIN = "arrs454545"; // Ganti sesuai PIN admin yang kamu mau
-    let adminMode = false;
+    </section>
 
-    function generateMinggu() {
-        const minggu = [];
-        let tgl = new Date("2025-07-21");
-        let endDate = new Date("2025-12-31");
-        let mingguKe = 1;
-        while (tgl <= endDate) {
-            let start = new Date(tgl);
-            let end = new Date(start); end.setDate(end.getDate()+6);
-            if (end > endDate) end = endDate;
-            minggu.push({
-                mingguKe,
-                start: formatTanggal(start),
-                end: formatTanggal(end),
-                bulan: namaBulan(start.getMonth()) + " " + start.getFullYear()
-            });
-            tgl.setDate(tgl.getDate()+7); mingguKe++;
-        }
-        return minggu;
-    }
-    function formatTanggal(date) {
-        return date.getDate() + " " + namaBulan(date.getMonth());
-    }
-    function namaBulan(bulanIdx) {
-        return ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][bulanIdx];
-    }
-    const minggu = generateMinggu();
+    <!-- Layanan -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Layanan Kami</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Setup Server Dasar</h5>
+                        <p class="card-text">Buat server Discord dengan channel, role, dan permission dasar. Harga mulai Rp50.000.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Instalasi Bot</h5>
+                        <p class="card-text">Setup bot seperti MEE6, Dyno, atau custom bot untuk moderasi. Harga mulai Rp100.000.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Kustomisasi Lanjutan</h5>
+                        <p class="card-text">Integrasi webhook, event, dan fitur premium. Harga mulai Rp150.000.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    const LS_KEY = "kas-mingguan";
-    function loadBayar() {
-        const data = localStorage.getItem(LS_KEY);
-        if (data) return JSON.parse(data);
-        const obj = {};
-        minggu.forEach(m => {
-            obj[m.mingguKe] = {};
-            siswa.forEach(nama => { obj[m.mingguKe][nama] = false; });
-        });
-        return obj;
-    }
-    let kasBayar = loadBayar();
+    <!-- Nama Discord -->
+    <section class="container my-5 text-center">
+        <h2>Temukan Kami di Discord</h2>
+        <p>Bergabunglah dengan server Discord kami untuk konsultasi gratis: <strong>DiscordSetupPro</strong></p>
+        <a href="https://discord.gg/invite-link-here" class="btn btn-primary">Join Server Discord</a>
+    </section>
 
-    function simpanBayar() {
-        localStorage.setItem(LS_KEY, JSON.stringify(kasBayar));
-    }
+    <!-- Portofolio -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Portofolio Kami</h2>
+        <div class="row">
+            <div class="col-md-4 portfolio">
+                <img src="https://via.placeholder.com/400x200?text=Server+Gaming" alt="Server Gaming">
+                <h5>Setup Server Gaming</h5>
+                <p>Server untuk komunitas gamer dengan bot musik dan role otomatis. Client: Komunitas Indie Games.</p>
+            </div>
+            <div class="col-md-4 portfolio">
+                <img src="https://via.placeholder.com/400x200?text=Server+Bisnis" alt="Server Bisnis">
+                <h5>Setup Server Bisnis</h5>
+                <p>Server perusahaan dengan integrasi Slack dan bot notifikasi. Client: Startup Tech.</p>
+            </div>
+            <div class="col-md-4 portfolio">
+                <img src="https://via.placeholder.com/400x200?text=Server+Komunitas" alt="Server Komunitas">
+                <h5>Setup Server Komunitas</h5>
+                <p>Server edukasi dengan channel tematik dan event otomatis. Client: Grup Belajar Online.</p>
+            </div>
+        </div>
+    </section>
 
-    function renderRekapBulan() {
-        let html = `<div class="rekap-bulan"><b>Rekap Kas Per Bulan</b><ul>`;
-        let uangKasPerMinggu = 2000;
-        let bulanUnik = [...new Set(minggu.map(m=>m.bulan))];
-        bulanUnik.forEach(bulan => {
-            let total = 0;
-            minggu.filter(m=>m.bulan==bulan).forEach(m=>{
-                siswa.forEach(nama=>{
-                    if (kasBayar[m.mingguKe][nama]) total += uangKasPerMinggu;
-                });
-            });
-            html += `<li>${bulan}: <b>Rp ${total.toLocaleString("id-ID")}</b></li>`;
-        });
-        html += `</ul></div>`;
-        document.getElementById("rekap-bulan").innerHTML = html;
-    }
+    <!-- Kontak -->
+    <section id="contact" class="container my-5 text-center">
+        <h2>Hubungi Kami</h2>
+        <p>Email: contact@discordsetuppro.com | Discord: DiscordSetupPro#1234</p>
+        <form>
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Nama Anda" required>
+            </div>
+            <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Email Anda" required>
+            </div>
+            <div class="mb-3">
+                <textarea class="form-control" rows="3" placeholder="Pesan Anda"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Kirim Pesan</button>
+        </form>
+    </section>
 
-    function renderTable() {
-        let html = "";
-        let bulanUnik = [...new Set(minggu.map(m=>m.bulan))];
-        bulanUnik.forEach(bulan => {
-            html += `<div class="table-wrap"><div class="bulan-title">${bulan}</div>`;
-            html += `<div class="total-minggu">Jumlah minggu: ${minggu.filter(m=>m.bulan==bulan).length}</div>`;
-            html += `<table><thead><tr>
-                <th>Minggu</th><th>Tanggal</th>`;
-            siswa.forEach(nama=>html += `<th class="nama-siswa">${nama}</th>`);
-            html += `</tr></thead><tbody>`;
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Jasa Setup Discord. Dibuat dengan ❤️ oleh DiscordSetupPro.</p>
+    </footer>
 
-            minggu.filter(m=>m.bulan==bulan).forEach(m=>{
-                html += `<tr>
-                    <td>${m.mingguKe}</td>
-                    <td>${m.start} - ${m.end}</td>`;
-                siswa.forEach(nama=>{
-                    let checked = kasBayar[m.mingguKe][nama] ? "checked" : "";
-                    let disabled = adminMode ? "" : "disabled";
-                    html += `<td class="nama-siswa">
-                        <label class="checkmark-label">
-                            <input type="checkbox" ${checked} ${disabled} onclick="updateBayar(${m.mingguKe},'${nama}',this.checked)">
-                            <span class="custom-check"></span>
-                        </label>
-                    </td>`;
-                });
-                html += `</tr>
-                <tr>
-                    <td colspan="${2 + siswa.length}" style="text-align:right; background:transparent;">
-                        <div class="minggu-actions">
-                            <button onclick="centangMinggu(${m.mingguKe}, true)" ${adminMode ? "" : "disabled"}>Centang Semua</button>
-                            <button onclick="centangMinggu(${m.mingguKe}, false)" ${adminMode ? "" : "disabled"}>Hapus Centang</button>
-                        </div>
-                    </td>
-                </tr>`;
-            });
-            html += `</tbody></table></div>`;
-        });
-        document.getElementById("table-container").innerHTML = html;
-    }
-
-    window.updateBayar = function(mingguKe,nama,checked) {
-        kasBayar[mingguKe][nama] = checked;
-        simpanBayar();
-        renderRekapBulan();
-    };
-
-    window.centangMinggu = function(mingguKe, status) {
-        siswa.forEach(nama => {
-            kasBayar[mingguKe][nama] = status;
-        });
-        simpanBayar();
-        renderTable();
-        renderRekapBulan();
-    };
-
-    window.cekPin = function() {
-        let pin = document.getElementById("admin-pin-input").value;
-        let statusEl = document.getElementById("admin-pin-status");
-        if (pin === ADMIN_PIN) {
-            adminMode = true;
-            statusEl.innerHTML = "<b>Admin Mode Aktif ✔</b>";
-        } else {
-            adminMode = false;
-            statusEl.innerHTML = "<b>PIN salah, hanya bisa lihat saja!</b>";
-        }
-        renderTable();
-    };
-
-    renderRekapBulan();
-    renderTable();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
